@@ -1,0 +1,5 @@
+.footer { padding: 28px 20px 36px; text-align: center; color: rgba(255, 255, 255, 0.75); background: #071528; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 12px; }
+.links a { color: #f3dc93; font-weight: 600; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+.small { font-size: 0.8rem; max-width: 640px; margin: 0 auto; line-height: 1.5; }

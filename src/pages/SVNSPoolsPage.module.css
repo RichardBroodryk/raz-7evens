@@ -1,0 +1,188 @@
+.hero {
+  height: 260px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.heroSVNSLayout::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(255, 255, 255, 0.82),
+      rgba(255, 255, 255, 0.55)
+    );
+}
+.heroContent {
+  position: relative;
+
+  z-index: 2;
+
+  padding: 32px;
+
+  color: #111111;
+}
+.backNav {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.backButton {
+  background: #0f172a;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.section {
+  max-width: 1400px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.section h2 {
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.poolsGrid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(420px, 1fr)
+  );
+  gap: 20px;
+}
+
+.poolCard {
+  background: white;
+  padding: 16px;
+  border-radius: 14px;
+  overflow-x: auto;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.poolCard h3 {
+  margin-bottom: 14px;
+  font-size: 1.2rem;
+}
+
+/* =========================================
+   TABLE
+   ========================================= */
+
+.tableHeader,
+.tableRow {
+  display: grid;
+
+  grid-template-columns:
+    36px
+    minmax(140px, 1fr)
+    42px
+    42px
+    42px
+    54px
+    54px
+    54px
+    54px;
+
+  align-items: center;
+
+  gap: 8px;
+
+  min-width: 620px;
+
+  padding: 8px 0;
+}
+
+.tableHeader {
+  font-weight: 700;
+  border-bottom: 2px solid #e5e7eb;
+  margin-bottom: 4px;
+}
+
+.tableRow {
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.95rem;
+}
+
+.tableRow:last-child {
+  border-bottom: none;
+}
+
+/* =========================================
+   TEAM CELL
+   ========================================= */
+
+.teamCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flag {
+  width: 28px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   NOTICE
+   ========================================= */
+
+.poolsNotice {
+  text-align: center;
+  margin: 1.5rem 0 2rem;
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+  .section {
+    padding: 0 12px;
+  }
+
+  .poolsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .poolCard {
+    padding: 12px;
+  }
+
+  .tableHeader,
+  .tableRow {
+    font-size: 0.82rem;
+
+    grid-template-columns:
+      28px
+      minmax(120px, 1fr)
+      36px
+      36px
+      36px
+      46px
+      46px
+      46px
+      46px;
+
+    min-width: 560px;
+  }
+
+  .flag {
+    width: 24px;
+    height: 16px;
+  }
+}

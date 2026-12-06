@@ -1,0 +1,323 @@
+.page {
+  min-height: 100vh;
+  background: #f4f6f8;
+}
+
+/* ==================================================
+   HERO
+   ================================================== */
+
+.hero {
+  position: relative;
+
+  min-height: 340px;
+
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  align-items: flex-end;
+
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(255, 255, 255, 0.92),
+      rgba(255, 255, 255, 0.45)
+    );
+}
+
+.heroContent {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+
+  padding:
+    0 32px
+    46px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #111827;
+  color: white;
+
+  padding: 8px 14px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+
+  margin-bottom: 18px;
+}
+
+.heroContent h1 {
+  font-size: 52px;
+  font-weight: 900;
+
+  line-height: 1.05;
+
+  color: #111827;
+
+  margin-bottom: 12px;
+}
+
+.heroContent p {
+  font-size: 18px;
+  font-weight: 600;
+
+  color: #1f2937;
+
+  max-width: 680px;
+
+  line-height: 1.5;
+}
+
+/* ==================================================
+   BACK
+   ================================================== */
+
+.backWrap {
+  display: flex;
+  justify-content: center;
+
+  padding:
+    28px 24px
+    8px;
+}
+
+.backButton {
+  border: none;
+
+  background: #111827;
+  color: white;
+
+  padding:
+    14px 26px;
+
+  border-radius: 999px;
+
+  cursor: pointer;
+
+  font-weight: 800;
+  font-size: 14px;
+
+  letter-spacing: 0.3px;
+
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.backButton:hover {
+  transform: translateY(-1px);
+
+  opacity: 0.92;
+}
+
+/* ==================================================
+   SECTION
+   ================================================== */
+
+.section {
+  padding:
+    22px 24px
+    8px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+.sectionHeader h2 {
+  font-size: 30px;
+  font-weight: 900;
+
+  color: #111827;
+}
+
+/* ==================================================
+   GRID
+   ================================================== */
+
+.grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(280px, 1fr)
+    );
+
+  gap: 20px;
+}
+
+/* ==================================================
+   CARD
+   ================================================== */
+
+.matchCard {
+  background: white;
+
+  border-radius: 24px;
+
+  padding: 22px;
+
+  box-shadow:
+    0 10px 30px
+    rgba(0, 0, 0, 0.08);
+
+  border:
+    1px solid
+    rgba(0, 0, 0, 0.04);
+}
+
+.matchTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 20px;
+}
+
+.matchStage {
+  font-size: 13px;
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1px;
+
+  color: #6b7280;
+}
+
+.status {
+  padding:
+    6px 12px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 900;
+
+  letter-spacing: 0.5px;
+}
+
+.final {
+  background: #dc2626;
+  color: white;
+}
+
+.upcoming {
+  background: #111827;
+  color: white;
+}
+
+/* ==================================================
+   TEAM ROW
+   ================================================== */
+
+.teamRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  padding:
+    12px 0;
+}
+
+.teamLeft {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  font-size: 16px;
+  font-weight: 800;
+
+  color: #111827;
+}
+
+.winner .teamLeft {
+  color: #16a34a;
+}
+
+.flag {
+  width: 30px;
+  height: 22px;
+
+  object-fit: cover;
+
+  border-radius: 4px;
+
+  box-shadow:
+    0 2px 6px
+    rgba(0, 0, 0, 0.15);
+}
+
+.score {
+  font-size: 22px;
+  font-weight: 900;
+
+  color: #111827;
+}
+
+/* ==================================================
+   MOBILE
+   ================================================== */
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 280px;
+  }
+
+  .heroContent {
+    padding:
+      0 20px
+      34px;
+  }
+
+  .heroContent h1 {
+    font-size: 36px;
+  }
+
+  .heroContent p {
+    font-size: 15px;
+  }
+
+  .sectionHeader h2 {
+    font-size: 24px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .backWrap {
+    padding-top: 22px;
+  }
+}
