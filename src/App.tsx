@@ -82,7 +82,7 @@ export default function App() {
         </Route>
 
         {/* Travel lives on the free T-RAZ site */}
-        <Route path="/travel" element={<ExternalRedirect path="/" />} />
+        <Route path="/travel" element={<ExternalRedirect path="/sevens/" />} />
 
         {/* ================= FREE TASTER: ANTHEMS ================= */}
         <Route element={<AdaptiveLayout />}>

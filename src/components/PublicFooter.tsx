@@ -10,7 +10,7 @@ export default function PublicFooter() {
         <Link to="/privacy">Privacy</Link>
         <Link to="/refunds">Refunds</Link>
         <Link to="/contact">Contact</Link>
-        <a href={TRAZ_URL}>T-RAZ travel guide</a>
+        <a href={`${TRAZ_URL}/sevens/`}>Sevens travel guides</a>
       </nav>
       <p className={styles.small}>
         © {new Date().getFullYear()} Rugby Anthem Zone. Payments are processed
