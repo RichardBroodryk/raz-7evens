@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from "react-router-dom";
 import PrimaryNav from "../components/nav/PrimaryNav";
 import SponsorBar from "../components/sponsors/SponsorBar";
+import PublicFooter from "../components/PublicFooter";
 import {
   primarySponsors,
   secondarySponsors,
@@ -44,6 +45,8 @@ export default function AppLayout() {
           <SponsorBar sponsors={secondarySponsors} />
         )}
       </div>
+
+      <PublicFooter />
     </div>
   );
 }
