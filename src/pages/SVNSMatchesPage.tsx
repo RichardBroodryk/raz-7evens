@@ -226,7 +226,7 @@ export default function SVNSMatchesPage() {
         <div className={styles.heroContent}>
           <div>
             <h1>
-              Bordeaux — World Championship Final
+              2025/26 Bordeaux — World Championship Final
             </h1>
 
             <p>

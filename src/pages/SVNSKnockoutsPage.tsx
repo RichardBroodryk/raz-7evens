@@ -246,7 +246,7 @@ export default function SVNSKnockoutsPage() {
           </div>
 
           <h1>
-            HSBC SVNS World Championship Finals
+            2025/26 HSBC SVNS World Championship Finals
           </h1>
 
           <p>
