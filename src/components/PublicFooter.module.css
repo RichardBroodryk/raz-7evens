@@ -3,3 +3,11 @@
 .links a { color: #f3dc93; font-weight: 600; text-decoration: none; }
 .links a:hover { text-decoration: underline; }
 .small { font-size: 0.8rem; max-width: 640px; margin: 0 auto; line-height: 1.5; }
+
+.family { max-width: 900px; margin: 0 auto 22px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.familyTitle { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); margin-bottom: 12px; }
+.familyLinks { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.familyLinks a { display: block; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(243, 220, 147, 0.25); text-decoration: none; text-align: left; }
+.familyLinks a:hover { border-color: #f3dc93; }
+.familyLinks strong { display: block; color: #f3dc93; font-size: 0.95rem; }
+.familyLinks span { display: block; color: rgba(255, 255, 255, 0.75); font-size: 0.82rem; margin-top: 2px; }
