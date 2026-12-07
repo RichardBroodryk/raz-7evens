@@ -185,7 +185,7 @@ export default function SVNSPoolsPage() {
           </div>
 
           <h1>
-            Bordeaux Pool
+            2025/26 Bordeaux Pool
             Standings
           </h1>
 

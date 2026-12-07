@@ -1,383 +1,191 @@
 import { useNavigate } from "react-router-dom";
 
-import { tournaments2026 } from "../data/tournamentMeta";
 import { getTournamentVisual } from "../data/tournamentVisuals";
+import {
+  LAST_UPDATED,
+  SEASON_LABEL,
+  menStandings,
+  svnsCalendar,
+} from "../data/svns/season2026_27";
 
 import styles from "./SVNSPage.module.css";
 import { svnsFlags } from "../data/flags/svnsFlags";
 
+function Flag({ team }: { team: string }) {
+  const src = svnsFlags[team];
+  if (!src) return null;
+  return <img src={src} alt="" className={styles.flag} />;
+}
+
 export default function SVNSPage() {
   const navigate = useNavigate();
+  const visual = getTournamentVisual("svns");
 
-  const tournament = tournaments2026.find(
-    (t) => t.conceptId === "svns"
-  );
-
-  const visual =
-    getTournamentVisual("svns");
-
-  if (!tournament) {
-    return <div>SVNS not found</div>;
-  }
-
-  const menFinalStandings = [
-    {
-      rank: 1,
-      team: "South Africa",
-      points: 38,
-    },
-    {
-      rank: 2,
-      team: "Argentina",
-      points: 34,
-    },
-    {
-      rank: 3,
-      team: "Australia",
-      points: 30,
-    },
-    {
-      rank: 4,
-      team: "New Zealand",
-      points: 28,
-    },
-    {
-      rank: 5,
-      team: "Spain",
-      points: 24,
-    },
-  ];
-
-  const womenFinalStandings = [
-    {
-      rank: 1,
-      team: "Australia",
-      points: 38,
-    },
-    {
-      rank: 2,
-      team: "New Zealand",
-      points: 36,
-    },
-    {
-      rank: 3,
-      team: "USA",
-      points: 32,
-    },
-    {
-      rank: 4,
-      team: "France",
-      points: 28,
-    },
-    {
-      rank: 5,
-      team: "Canada",
-      points: 28,
-    },
-  ];
+  const played = svnsCalendar.filter((e) => e.men || e.women);
+  const next = svnsCalendar.find((e) => !e.men && !e.women);
 
   return (
     <main className={styles.page}>
-      {/* HERO */}
-
       <header
         className={styles.hero}
         style={{
           backgroundImage: `url(${
-            visual.heroImageMen ||
-            visual.heroImageWomen
+            visual.heroImageMen || visual.heroImageWomen
           })`,
         }}
       >
         <div className={styles.heroOverlay} />
       </header>
 
-      {/* TITLE */}
-
       <div className={styles.titleBlock}>
-        <h1 className={styles.mainTitle}>
-          {tournament.name}{" "}
-          {tournament.year}
-        </h1>
-
+        <h1 className={styles.mainTitle}>HSBC SVNS {SEASON_LABEL}</h1>
         <p className={styles.heroSubtitle}>
-          {tournament.heroSubtitle}
+          Men&apos;s and women&apos;s Sevens — six series stops, then a
+          three-event World Championship
         </p>
       </div>
 
-      {/* CHAMPIONS BANNER */}
-
-      <div className={styles.liveBanner}>
-        🏆 2025/26 HSBC SVNS Complete —
-        South Africa Men & Australia Women
-        crowned World Champions
-      </div>
-
-      {/* NAV */}
-
-      <div className={styles.navContainer}>
-        <div className={styles.navButtons}>
-          <button
-            className={
-              styles.primaryButton
-            }
-            onClick={() =>
-              navigate("/svns/matches")
-            }
-          >
-            Matches
-          </button>
-
-          <button
-            className={
-              styles.secondaryButton
-            }
-            onClick={() =>
-              navigate("/svns/pools")
-            }
-          >
-            Pools
-          </button>
-
-          <button
-            className={
-              styles.secondaryButton
-            }
-            onClick={() =>
-              navigate("/svns/knockouts")
-            }
-          >
-            Knockouts
-          </button>
+      {next && (
+        <div className={styles.liveBanner}>
+          Next up: {next.city} · {next.dates} · {next.stadium}
         </div>
+      )}
 
-
-        <p className={styles.subtitle}>
-          The 2025/26 HSBC SVNS season has
-          concluded. South Africa secured
-          the Men's World Championship,
-          while Australia captured both
-          the Bordeaux title and the
-          Women's World Championship
-          crown.
-        </p>
-      </div>
-
-      {/* SEASON NEWS */}
-
+      {/* LATEST RESULTS */}
       <section className={styles.section}>
-        <h2>Season Finale</h2>
+        <h2>Results so far</h2>
 
-        <div
-          className={
-            styles.standingsGrid
-          }
-        >
-          <div
-            className={
-              styles.standingsPreview
-            }
-          >
-            <h3
-              className={
-                styles.subHeader
-              }
-            >
-              🏆 South Africa Crowned
-              Men's World Champions
-            </h3>
+        <div className={styles.standingsGrid}>
+          {played.map((e) => (
+            <div key={e.slug} className={styles.standingsPreview}>
+              <h3 className={styles.subHeader}>
+                🏆 {e.city} · {e.dates}
+              </h3>
 
-            <p>
-              The Blitzboks secured the
-              2025/26 HSBC SVNS World
-              Championship after a
-              remarkable season that
-              included victories in Hong
-              Kong and New York together
-              with consistent performances
-              across the series. Although
-              France won the Bordeaux
-              tournament, South Africa
-              finished the season as
-              overall World Champions.
-            </p>
-          </div>
+              {e.men && (
+                <div className={styles.previewRow}>
+                  <span className={styles.rank}>M</span>
+                  <div className={styles.teamCell}>
+                    <Flag team={e.men.winner} />
+                    <span>
+                      <strong>{e.men.winner}</strong> beat {e.men.runnerUp}
+                    </span>
+                  </div>
+                  <span className={styles.points}>{e.men.score}</span>
+                </div>
+              )}
 
-          <div
-            className={
-              styles.standingsPreview
-            }
-          >
-            <h3
-              className={
-                styles.subHeader
-              }
-            >
-              🇦🇺 Australia Complete
-              Women's Double
-            </h3>
-
-            <p>
-              Australia defeated New
-              Zealand 26–19 in the
-              Bordeaux Final to secure
-              both the tournament title
-              and the 2025/26 HSBC SVNS
-              Women's World Championship.
-              Canada finished third after
-              defeating the USA in the
-              bronze medal match.
-            </p>
-          </div>
+              {e.women && (
+                <div className={styles.previewRow}>
+                  <span className={styles.rank}>W</span>
+                  <div className={styles.teamCell}>
+                    <Flag team={e.women.winner} />
+                    <span>
+                      <strong>{e.women.winner}</strong> beat{" "}
+                      {e.women.runnerUp}
+                    </span>
+                  </div>
+                  <span className={styles.points}>{e.women.score}</span>
+                </div>
+              )}
+            </div>
+          ))}
         </div>
       </section>
 
       {/* STANDINGS */}
-
       <section className={styles.section}>
-        <h2>
-          Final HSBC SVNS World
-          Championship Standings
-        </h2>
+        <h2>Series standings</h2>
 
-        <div
-          className={
-            styles.standingsGrid
-          }
-        >
-          {/* MEN */}
-
+        <div className={styles.standingsGrid}>
           <div>
-            <h3
-              className={
-                styles.subHeader
-              }
-            >
-              🏆 Men's World Champions
-            </h3>
-
-            <div
-              className={
-                styles.standingsPreview
-              }
-            >
-              {menFinalStandings.map(
-                (row) => (
-                  <div
-                    key={row.rank}
-                    className={
-                      styles.previewRow
-                    }
-                  >
-                    <span
-                      className={
-                        styles.rank
-                      }
-                    >
-                      {row.rank}
-                    </span>
-
-                    <div
-                      className={
-                        styles.teamCell
-                      }
-                    >
-                      <img
-                        src={
-                          svnsFlags[
-                            row.team
-                          ] || ""
-                        }
-                        alt={row.team}
-                        className={
-                          styles.flag
-                        }
-                      />
-
-                      <span>
-                        {row.team}
-                      </span>
-                    </div>
-
-                    <span
-                      className={
-                        styles.points
-                      }
-                    >
-                      {row.points} pts
-                    </span>
+            <h3 className={styles.subHeader}>Men — after Cape Town</h3>
+            <div className={styles.standingsPreview}>
+              {menStandings.map((row) => (
+                <div key={row.team} className={styles.previewRow}>
+                  <span className={styles.rank}>{row.rank}</span>
+                  <div className={styles.teamCell}>
+                    <Flag team={row.team} />
+                    <span>{row.team}</span>
                   </div>
-                )
-              )}
+                  <span className={styles.points}>{row.points} pts</span>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* WOMEN */}
-
           <div>
-            <h3
-              className={
-                styles.subHeader
-              }
-            >
-              🏆 Women's World Champions
-            </h3>
-
-            <div
-              className={
-                styles.standingsPreview
-              }
-            >
-              {womenFinalStandings.map(
-                (row) => (
-                  <div
-                    key={row.rank}
-                    className={
-                      styles.previewRow
-                    }
-                  >
-                    <span
-                      className={
-                        styles.rank
-                      }
-                    >
-                      {row.rank}
-                    </span>
-
-                    <div
-                      className={
-                        styles.teamCell
-                      }
-                    >
-                      <img
-                        src={
-                          svnsFlags[
-                            row.team
-                          ] || ""
-                        }
-                        alt={row.team}
-                        className={
-                          styles.flag
-                        }
-                      />
-
-                      <span>
-                        {row.team}
-                      </span>
-                    </div>
-
-                    <span
-                      className={
-                        styles.points
-                      }
-                    >
-                      {row.points} pts
-                    </span>
-                  </div>
-                )
-              )}
+            <h3 className={styles.subHeader}>Women — after Cape Town</h3>
+            <div className={styles.standingsPreview}>
+              <p style={{ margin: 0, maxWidth: 300 }}>
+                <Flag team="New Zealand" /> New Zealand lead the series after
+                winning both Dubai and Cape Town. The full women&apos;s table
+                follows after the next update.
+              </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* CALENDAR */}
+      <section className={styles.section}>
+        <h2>{SEASON_LABEL} calendar</h2>
+
+        <div className={styles.standingsPreview}>
+          {svnsCalendar.map((e) => (
+            <div key={e.slug} className={styles.previewRow}>
+              <div className={styles.teamCell}>
+                <span>
+                  <strong>{e.city}</strong>
+                  {e.stage === "World Championship" && (
+                    <span className={styles.wcTag}>World Championship</span>
+                  )}
+                  <br />
+                  <small>
+                    {e.stadium}
+                    {e.note ? ` · ${e.note}` : ""}
+                  </small>
+                </span>
+              </div>
+              <span className={styles.points}>
+                {e.men || e.women ? "✓ " : ""}
+                {e.dates}
+              </span>
+            </div>
+          ))}
+        </div>
+        <p className={styles.subtitle}>
+          Last updated {LAST_UPDATED}. Dates and venues from World Rugby and
+          may change.
+        </p>
+      </section>
+
+      {/* ARCHIVE */}
+      <section className={styles.section}>
+        <h2>Last season: 2025/26 World Championship finale</h2>
+        <p className={styles.subtitle}>
+          South Africa (men) and Australia (women) were crowned 2025/26 World
+          Champions. Relive the Bordeaux finale:
+        </p>
+        <div className={styles.navButtons}>
+          <button
+            className={styles.primaryButton}
+            onClick={() => navigate("/svns/matches")}
+          >
+            Matches
+          </button>
+          <button
+            className={styles.secondaryButton}
+            onClick={() => navigate("/svns/pools")}
+          >
+            Pools
+          </button>
+          <button
+            className={styles.secondaryButton}
+            onClick={() => navigate("/svns/knockouts")}
+          >
+            Knockouts
+          </button>
         </div>
       </section>
     </main>
