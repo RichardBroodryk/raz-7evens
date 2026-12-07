@@ -5,8 +5,10 @@ import {
   LAST_UPDATED,
   SEASON_LABEL,
   menStandings,
+  womenStandings,
   svnsCalendar,
 } from "../data/svns/season2026_27";
+import type { StandingRow } from "../data/svns/season2026_27";
 
 import styles from "./SVNSPage.module.css";
 import { svnsFlags } from "../data/flags/svnsFlags";
@@ -15,6 +17,32 @@ function Flag({ team }: { team: string }) {
   const src = svnsFlags[team];
   if (!src) return null;
   return <img src={src} alt="" className={styles.flag} />;
+}
+
+function StandingsTable({ rows }: { rows: StandingRow[] }) {
+  return (
+    <div className={styles.standingsPreview}>
+      {rows.map((row) => (
+        <div key={row.team} className={styles.previewRow}>
+          <span className={styles.rank}>{row.rank}</span>
+          <div className={styles.teamCell}>
+            <Flag team={row.team} />
+            <span>{row.team}</span>
+          </div>
+          <span className={styles.points}>{row.points} pts</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Placings({ label, teams }: { label: string; teams: string[] }) {
+  return (
+    <p className={styles.placings}>
+      <strong>{label}:</strong>{" "}
+      {teams.map((t, i) => `${i + 1}. ${t}`).join(" · ")}
+    </p>
+  );
 }
 
 export default function SVNSPage() {
@@ -88,6 +116,9 @@ export default function SVNSPage() {
                   <span className={styles.points}>{e.women.score}</span>
                 </div>
               )}
+
+              {e.men && <Placings label="Men" teams={e.men.placings} />}
+              {e.women && <Placings label="Women" teams={e.women.placings} />}
             </div>
           ))}
         </div>
@@ -100,31 +131,18 @@ export default function SVNSPage() {
         <div className={styles.standingsGrid}>
           <div>
             <h3 className={styles.subHeader}>Men — after Cape Town</h3>
-            <div className={styles.standingsPreview}>
-              {menStandings.map((row) => (
-                <div key={row.team} className={styles.previewRow}>
-                  <span className={styles.rank}>{row.rank}</span>
-                  <div className={styles.teamCell}>
-                    <Flag team={row.team} />
-                    <span>{row.team}</span>
-                  </div>
-                  <span className={styles.points}>{row.points} pts</span>
-                </div>
-              ))}
-            </div>
+            <StandingsTable rows={menStandings} />
           </div>
 
           <div>
             <h3 className={styles.subHeader}>Women — after Cape Town</h3>
-            <div className={styles.standingsPreview}>
-              <p style={{ margin: 0, maxWidth: 300 }}>
-                <Flag team="New Zealand" /> New Zealand lead the series after
-                winning both Dubai and Cape Town. The full women&apos;s table
-                follows after the next update.
-              </p>
-            </div>
+            <StandingsTable rows={womenStandings} />
           </div>
         </div>
+        <p className={styles.subtitle}>
+          Official HSBC SVNS standings (svns.com). Teams level on points are
+          separated by the series tie-breakers.
+        </p>
       </section>
 
       {/* CALENDAR */}
