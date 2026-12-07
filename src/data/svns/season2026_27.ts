@@ -6,9 +6,8 @@
  *
  * Sources (checked 7 December 2026):
  * - Calendar: World Rugby / rugby.com.au schedule announcement
- * - Dubai results: PINA / Arab News (30 Nov 2026)
- * - Cape Town results: svns.com match-day wraps (6 Dec 2026)
- * - Men's standings after Cape Town: published standings reports
+ * - Finals: svns.com match-day wraps, PINA / Arab News
+ * - Placings and series standings: official standings on svns.com
  */
 
 export type SvnsEvent = {
@@ -18,8 +17,8 @@ export type SvnsEvent = {
   stadium: string;
   dates: string;
   stage: "Series" | "World Championship";
-  men?: { winner: string; runnerUp: string; score: string };
-  women?: { winner: string; runnerUp: string; score: string };
+  men?: { winner: string; runnerUp: string; score: string; placings: string[] };
+  women?: { winner: string; runnerUp: string; score: string; placings: string[] };
   note?: string;
 };
 
@@ -34,8 +33,18 @@ export const svnsCalendar: SvnsEvent[] = [
     stadium: "The Sevens Stadium",
     dates: "28–29 November 2026",
     stage: "Series",
-    men: { winner: "Fiji", runnerUp: "Argentina", score: "19–14" },
-    women: { winner: "New Zealand", runnerUp: "Japan", score: "27–0" },
+    men: {
+      winner: "Fiji",
+      runnerUp: "Argentina",
+      score: "19–14",
+      placings: ["Fiji", "Argentina", "South Africa", "France", "New Zealand", "Spain", "Australia", "USA"],
+    },
+    women: {
+      winner: "New Zealand",
+      runnerUp: "Japan",
+      score: "27–0",
+      placings: ["New Zealand", "Japan", "Australia", "USA", "France", "Spain", "Canada", "Fiji"],
+    },
   },
   {
     slug: "cape-town",
@@ -44,8 +53,18 @@ export const svnsCalendar: SvnsEvent[] = [
     stadium: "Cape Town Stadium",
     dates: "5–6 December 2026",
     stage: "Series",
-    men: { winner: "Argentina", runnerUp: "South Africa", score: "24–17" },
-    women: { winner: "New Zealand", runnerUp: "Australia", score: "41–10" },
+    men: {
+      winner: "Argentina",
+      runnerUp: "South Africa",
+      score: "24–17",
+      placings: ["Argentina", "South Africa", "France", "Fiji", "New Zealand", "Australia", "USA", "Spain"],
+    },
+    women: {
+      winner: "New Zealand",
+      runnerUp: "Australia",
+      score: "41–10",
+      placings: ["New Zealand", "Australia", "USA", "France", "Fiji", "Japan", "Canada", "Spain"],
+    },
   },
   {
     slug: "singapore",
@@ -108,14 +127,25 @@ export const svnsCalendar: SvnsEvent[] = [
 
 export type StandingRow = { rank: number; team: string; points: number };
 
-/** Men's series standings after round 2 (Cape Town). */
+/** Series standings after round 2 (Cape Town), as published on svns.com. */
 export const menStandings: StandingRow[] = [
   { rank: 1, team: "Argentina", points: 38 },
   { rank: 2, team: "South Africa", points: 34 },
-  { rank: 2, team: "Fiji", points: 34 },
+  { rank: 3, team: "Fiji", points: 34 },
   { rank: 4, team: "France", points: 30 },
   { rank: 5, team: "New Zealand", points: 24 },
   { rank: 6, team: "Australia", points: 18 },
   { rank: 7, team: "Spain", points: 16 },
   { rank: 8, team: "USA", points: 14 },
+];
+
+export const womenStandings: StandingRow[] = [
+  { rank: 1, team: "New Zealand", points: 40 },
+  { rank: 2, team: "Australia", points: 34 },
+  { rank: 3, team: "USA", points: 30 },
+  { rank: 4, team: "Japan", points: 28 },
+  { rank: 5, team: "France", points: 26 },
+  { rank: 6, team: "Fiji", points: 18 },
+  { rank: 7, team: "Canada", points: 16 },
+  { rank: 8, team: "Spain", points: 16 },
 ];
