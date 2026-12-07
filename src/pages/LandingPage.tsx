@@ -140,9 +140,9 @@ export default function LandingPage() {
       <section className={styles.trazBand}>
         <div>
           <strong>Travelling to a tournament?</strong>
-          <span>Free rugby travel guides from our sister site T-RAZ — Sevens city guides coming soon.</span>
+          <span>Free Sevens city guides on our sister site T-RAZ — getting to every stadium, where to stay, time differences.</span>
         </div>
-        <a href={TRAZ_URL} className={styles.warm}>Open T-RAZ</a>
+        <a href={`${TRAZ_URL}/sevens/`} className={styles.warm}>Sevens travel guides</a>
       </section>
 
       <PublicFooter />
